@@ -93,13 +93,10 @@ const PAGES: Array<{ src: string; out: string; title: string; desc: string; fixe
   {
     src: 'docs/website/support.md', out: 'support.html', title: 'Vitus support', desc: 'How to reach Shieldwall Games for Vitus help, billing, refunds and account questions.',
     fixes: [
-      // The installer is signed as Shieldwall Games Ltd since 0.10.15 (4 Dec 2026).
-      [' [[Remove this answer once the Windows installer is code-signed (lane 16).]] Choose **More info → Run anyway**.',
-        ' Vitus is signed by Shieldwall Games Ltd, but it is new, so Windows may still ask. Choose **More info**, check the publisher is Shieldwall Games Ltd, then **Run anyway**.'],
+      // The signed-installer answer and the brothervitus.co.uk download link are in the draft itself (4 Dec 2026).
       ['# Vitus support\n', '# Vitus support\n\n**Last updated:** ' + SUPPORT_DATE + '\n'],
       ['including your plan\'s paid features, for as long as you stay offline. Vitus checks your plan again when you reconnect.',
         'including your plan\'s paid features for up to 7 days from the last time Vitus checked your plan. Connect once within those 7 days to keep paid features working.'],
-      ['https://shieldwallgames.co.uk/download.html', 'https://brothervitus.co.uk/download.html'],
     ],
   },
 ];
