@@ -11,6 +11,14 @@ const COMPANY_NUMBER = '12655497';
 const OFFICE = '17 Chichester Road, Sandgate, Folkestone, Kent, CT20 3BN, United Kingdom';
 // ICO data protection register reference (public). Never publish the ICO security number.
 const ICO_REGISTRATION = 'ZC303122';
+const UPDATED_4_DEC = '4 December 2026';
+const SUPPORT_DATE = UPDATED_4_DEC;
+
+// Plain plan names in public copy (owner, 4 Dec 2026). Applied after each page's own fixes,
+// so fixes written against the drafts' capitals still match.
+const PLAN_NAMES: Fix[] = [
+  [/\bAPPRENTICE\+/g, 'Apprentice'], [/\bWORLDSMITH\+/g, 'Worldsmith'], [/\bLOREMASTER\b/g, 'Loremaster'], [/\bCORE\b/g, 'Core'],
+];
 
 type Fix = [string | RegExp, string];
 
@@ -38,8 +46,9 @@ const PAGES: Array<{ src: string; out: string; title: string; desc: string; fixe
     fixes: [
       // The company is the controller in law; the owner asked to be named as the responsible person (17 Nov 2026).
       ['is the data controller. ICO registration number', 'is the data controller, and Alex Goldsmith is the person responsible for data protection. ICO registration number'],
-      // Rebuilt from the current drafts on 20 Nov 2026: picture generation (OpenAI) is on hold and removed.
-      [`**Last updated:** ${DATE}`, '**Last updated:** 20 November 2026'],
+      // Rebuilt from the current drafts: OpenAI removed (20 Nov 2026); plain plan names and new
+      // Writers' Room retention rows (4 Dec 2026).
+      [`**Last updated:** ${DATE}`, '**Last updated:** ' + UPDATED_4_DEC],
       ['Our website is hosted by GitHub Pages.', 'Our websites, shieldwallgames.co.uk and brothervitus.co.uk, are hosted by GitHub Pages.'],
       ['| GitHub | Our website (GitHub Pages) |', '| GitHub | Our websites (GitHub Pages) |'],
       // Desktop and phone sync: the drafts cover it themselves now (section 2.12), so no fix is needed here.
@@ -55,6 +64,7 @@ const PAGES: Array<{ src: string; out: string; title: string; desc: string; fixe
     src: 'docs/legal/terms-of-service.md', out: 'terms.html', title: 'Terms of Service',
     desc: 'The terms for the Vitus app, your Vitus account, Vitus\'s online services and purchases from Shieldwall Games.',
     fixes: [
+      [`**Last updated:** ${DATE}`, '**Last updated:** ' + UPDATED_4_DEC], // plain plan names
       ['While you are offline, the paid features your plan includes keep working for as long as you stay offline. When you reconnect, Vitus checks your plan again, and any change to it, such as a cancelled subscription, then takes effect.',
         'While you are offline, the paid features your plan includes keep working for up to 7 days from the last time Vitus checked your plan. Connect once within those 7 days to keep them working. When you reconnect, Vitus checks your plan again, and any change to it, such as a cancelled subscription, then takes effect.'],
       ['unlimited local worlds and entries, standard tools, import, export, and a monthly Vitus AI allowance.',
@@ -74,15 +84,19 @@ const PAGES: Array<{ src: string; out: string; title: string; desc: string; fixe
       [/ \[\[CONFIRM\]\]/g, ''],
     ],
   },
-  { src: 'docs/legal/refund-policy.md', out: 'refunds.html', title: 'Refund Policy', desc: 'Our 14-day, no-questions refund promise for Vitus plans, content packs, collections and credit bundles.', fixes: [] },
+  { src: 'docs/legal/refund-policy.md', out: 'refunds.html', title: 'Refund Policy', desc: 'Our 14-day, no-questions refund promise for Vitus plans, content packs, collections and credit bundles.', fixes: [[`**Last updated:** ${DATE}`, '**Last updated:** ' + UPDATED_4_DEC]] },
   {
     src: 'docs/legal/eula.md', out: 'eula.html', title: 'Licence (EULA)', desc: 'The end-user licence agreement for the Vitus desktop application.',
-    fixes: [['[[VERSION / DATE]]', '1.0, ' + DATE]],
+    // Every legal page shows a Last updated date (owner, 4 Dec 2026).
+    fixes: [['**Version:** [[VERSION / DATE]]', '**Version:** 1.0\n\n**Last updated:** ' + DATE]],
   },
   {
     src: 'docs/website/support.md', out: 'support.html', title: 'Vitus support', desc: 'How to reach Shieldwall Games for Vitus help, billing, refunds and account questions.',
     fixes: [
-      [' [[Remove this answer once the Windows installer is code-signed (lane 16).]]', ''],
+      // The installer is signed as Shieldwall Games Ltd since 0.10.15 (4 Dec 2026).
+      [' [[Remove this answer once the Windows installer is code-signed (lane 16).]] Choose **More info → Run anyway**.',
+        ' Vitus is signed by Shieldwall Games Ltd, but it is new, so Windows may still ask. Choose **More info**, check the publisher is Shieldwall Games Ltd, then **Run anyway**.'],
+      ['# Vitus support\n', '# Vitus support\n\n**Last updated:** ' + SUPPORT_DATE + '\n'],
       ['including your plan\'s paid features, for as long as you stay offline. Vitus checks your plan again when you reconnect.',
         'including your plan\'s paid features for up to 7 days from the last time Vitus checked your plan. Connect once within those 7 days to keep paid features working.'],
       ['https://shieldwallgames.co.uk/download.html', 'https://brothervitus.co.uk/download.html'],
@@ -244,13 +258,14 @@ for (const page of PAGES) {
     extra = apply(extra, COOKIE_FIXES);
     md = md.trimEnd() + '\n\n' + extra;
   }
+  md = apply(md, PLAN_NAMES);
   const left = md.match(/\[\[[^\]]*\]\]/g);
   if (left) throw new Error(`${page.out}: placeholders left: ${left.join(', ')}`);
   let html = markdownToHtml(md);
   // Wide tables scroll sideways on phones; tabindex lets keyboard users scroll them too (WCAG 2.1.1).
   html = html.replace(/<table>/g, '<table tabindex="0">');
   html = html.replace(/<h1>/, '<h1 class="sw-section-h2">');
-  html = html.replace(/<p><strong>(Last updated|Version):<\/strong> ([^<]*)<\/p>/, '<p class="sw-legal-date">$1: $2</p>');
+  html = html.replace(/<p><strong>(Last updated|Version):<\/strong> ([^<]*)<\/p>/g, '<p class="sw-legal-date">$1: $2</p>');
   html = html.replace(/<h2>Cookie Notice \{#cookies\}<\/h2>/, '<h2 id="cookies">Cookie Notice</h2>');
   html = siteLinks(html);
   fs.writeFileSync(`${SITE}/${page.out}`, shell(page.title, page.desc, page.out, html));

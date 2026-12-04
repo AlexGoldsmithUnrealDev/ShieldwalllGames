@@ -35,8 +35,9 @@ held back**, which is why the studio releases its tools before its games.
 
 ### Studio roadmap (targets, not guarantees)
 
-1. **Vitus**: the open beta is live and runs for around six months; Vitus 1.0 is
-   targeted for 2027.
+1. **Vitus**: the open beta is live on Windows; Vitus 1.0 follows 6 to 12 months
+   later, targeted for 2027. The app repo's `docs/deployment/vitus-feature-list.md`
+   (4 December 2026) is the single source of truth for what Vitus does and its roadmap.
 2. **Ashborn CCG**: a historically grounded Viking Age collectible card game, in
    development alongside Vitus and built with it. Targeting late 2027.
 3. **Ashborn: Saga’s Tavern**, a standalone, GM-led RPG simulator with major Vitus
@@ -176,7 +177,9 @@ disagrees with a draft. Both websites (shieldwallgames.co.uk and
 brothervitus.co.uk) are named as GitHub Pages sites. Shieldwall is on the ICO data
 protection register, reference **ZC303122** (confirmed 16 November 2026). The build script
 fills it into the privacy page (`ICO_REGISTRATION`). Never publish the ICO security number
-or the ICO:000… contact references. Do not add promises the owner has not approved.
+or the ICO:000… contact references. Do not add promises the owner has not approved. The build script writes plan names plainly (Core, Apprentice, Worldsmith,
+Loremaster, never the drafts' "CORE" or "APPRENTICE+"), and every legal page shows a "Last updated"
+date: change a page's date only when its text changes (owner, 4 December 2026).
 
 ---
 
