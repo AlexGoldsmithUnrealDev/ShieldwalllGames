@@ -11,9 +11,10 @@ rebuild Vitus pages here; link to brothervitus.co.uk.
 **Owner decisions (these override anything below that disagrees):**
 
 - **Built means available.** If a feature is built in the app, label it "Available".
-- **No "alpha" in public copy.** Vitus is in **public beta**. Release names, shared with the app
-  coordinator and marketing (owner, 4 December 2026): **public beta**, **1.0** (6 to 12 months
-  later) and **after 1.0**. Never show V-numbers. Paid plans and packs can be bought from launch day.
+- **No "alpha" in public copy.** Release names, shared with the app coordinator and marketing
+  (owner, 4 December 2026): **closed beta** (now: testers only, nothing for sale), **public beta**
+  (the launch, with live payments: paid plans and packs on sale from launch day, and always a free
+  plan), **1.0** (6 to 12 months after the public beta) and **after 1.0**. Never show V-numbers.
 - **Legal pages are published** without solicitor review. Keep them in step with the
   app repo's drafts and the app's code.
 - **Credits and allowances: the app's code is the source of truth.**
@@ -36,8 +37,8 @@ held back**, which is why the studio releases its tools before its games.
 
 ### Studio roadmap (targets, not guarantees)
 
-1. **Vitus**: the public beta is live on Windows; Vitus 1.0 follows 6 to 12 months
-   later, targeted for 2027. The app repo's `docs/deployment/vitus-feature-list.md`
+1. **Vitus**: in closed beta with testers now (Windows); the public beta opens next;
+   Vitus 1.0 follows 6 to 12 months after it, targeted for 2027. The app repo's `docs/deployment/vitus-feature-list.md`
    (4 December 2026) is the single source of truth for what Vitus does and its roadmap.
 2. **Ashborn CCG**: a historically grounded Viking Age collectible card game, in
    development alongside Vitus and built with it. Targeting late 2027.
