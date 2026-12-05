@@ -39,7 +39,8 @@ held back**, which is why the studio releases its tools before its games.
 
 1. **Vitus**: in closed beta with testers now (Windows); the public beta opens next;
    Vitus 1.0 follows 6 to 12 months after it, targeted for 2027. The app repo's `docs/deployment/vitus-feature-list.md`
-   (4 December 2026) is the single source of truth for what Vitus does and its roadmap.
+   (on `main`; closed beta wording since commit `7c47aade`, 4 December 2026) is the single source
+   of truth for what Vitus does and its roadmap.
 2. **Ashborn CCG**: a historically grounded Viking Age collectible card game, in
    development alongside Vitus and built with it. Targeting late 2027.
 3. **Ashborn: Saga’s Tavern**, a standalone, GM-led RPG simulator with major Vitus
