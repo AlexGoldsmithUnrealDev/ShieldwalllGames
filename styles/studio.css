@@ -449,3 +449,19 @@
   .s10 .nav-links a { font-size: 12.5px; }
   .s10 .glass-card h2, .s10 .mini-card h3, .s10 .timeline-body h3 { font-size: 24px; }
 }
+
+/* ---------- Seamless landscapes (Alex, 11 Dec 2026) ----------
+   Each picture (with its darkening overlay) runs 200px into the section below,
+   and the next picture fades in over that strip, so one landscape melts into
+   the next instead of meeting it at a hard line. The upper picture stays solid
+   under the fade, so the join never shows a darker band. */
+.s10 .hero { overflow: visible; }
+.s10 .hero-art, .s10 .hero::before { bottom: -200px; }
+.s10 .section { border-top: 0; }
+.s10 .section-bg {
+  bottom: -200px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 200px);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 200px);
+}
+/* The last landscape stops at the footer */
+.s10 #newsletter .section-bg { bottom: 0; }
