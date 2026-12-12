@@ -81,6 +81,7 @@ Never describe live engine integration, round-tripping, MCP or BYOK as available
 │   └── shieldwall.css          # Legal text styles (sw-legal)
 ├── scripts/
 │   ├── main.js
+│   ├── track.js                # Website analytics (off in public until switch-on)
 │   └── consent.js
 ├── assets/
 │   ├── images/                 # Web images only (no PNG masters)
@@ -162,7 +163,29 @@ as of 15 November 2026).
 - Each MailerLite form sits in `<div data-consent-placeholder="forms">`.
 - The choice is kept in `localStorage` (`sw-consent`) for 12 months. Bump `VERSION`
   in `consent.js` when the optional purposes change. VitusSite has its own copy.
-- No analytics provider is installed; only the consent category exists.
+- Website analytics is our own `scripts/track.js` (see below); no third-party analytics.
+
+## Website analytics (`scripts/track.js`)
+
+Built 12 December 2026 to the app repo's `docs/specs/website-analytics.md`; the event shape MUST MATCH
+`workers/analytics/webEventSchema.mts` there. **Not switched on in public yet:** `var LIVE = false` at the
+top of `track.js`, so the public sites send nothing. Only the local previews (127.0.0.1:8765 Shieldwall,
+:8766 Vitus) send, to `https://test-analytics.brothervitus.co.uk/e`. Switch-on (spec "Order of work",
+step 5, only on Alex's word): approved legal wording into the app drafts, legal pages rebuilt, consent
+`VERSION` bumped by one on both sites, then `LIVE = true` on both sites.
+
+- The same `track.js` and test script are in both repositories (`scripts/track.js`; tests
+  `build/test-track.mjs` in VitusSite, `tools/test-track.mjs` here). Keep the copies identical.
+- Load it with `defer` on every page **before** `consent.js`, which announces the choice with a
+  `sw-consent` event (actions ready, shown, settings, accepted, rejected, forms).
+- Layer 1 (everyone) stores nothing on the device. Layer 2 (Accept all, never with Global Privacy
+  Control) adds `sw-visit` (session storage) and `sw-returning` (local storage, 12 months); Reject all
+  deletes both. Nothing is sent before a human signal (pointer movement, touch, key, wheel).
+- Every page `<section>` carries `data-track-section` (time in view). Name new boxes by their id.
+  Sign-up form slots carry `data-track-form`. Put `data-track="name"` on any control whose key must stay
+  stable when its wording changes; otherwise clicks are keyed `section/role:label`.
+- Both collector hosts are in every page's CSP `connect-src`.
+- Run the tests after any change to pages, `consent.js` or `track.js`; the port must be free.
 
 ## Privacy and legal copy
 

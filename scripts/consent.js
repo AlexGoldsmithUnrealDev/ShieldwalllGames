@@ -6,6 +6,8 @@
  *   <script type="text/plain" data-consent="analytics" data-src="…"></script>
  * Embedded forms that need consent are wrapped in <div data-consent-placeholder="forms">.
  * Any element with [data-cookie-settings] reopens the banner.
+ * Each choice is announced as a "sw-consent" event on document (detail: action and
+ * analytics) for track.js, the website analytics, which loads just before this file.
  * Bump VERSION whenever the optional purposes change, so everyone is asked again.
  */
 (function () {
@@ -63,14 +65,24 @@
             '<button type="button" class="consent-btn">Allow and show the form</button>';
         box.querySelector('button').addEventListener('click', function () {
             var current = read() || { analytics: false };
-            choose(write(true, current.analytics));
+            choose(write(true, current.analytics), 'forms');
         });
         return box;
     }
 
-    function choose(c) {
+    function choose(c, action) {
         if (banner) banner.hidden = true;
         activate(c);
+        emit(action, c);
+    }
+
+    /* Tell track.js the choice: actions ready, shown, settings, accepted, rejected, forms. */
+    function emit(action, c) {
+        var analytics = !!(c && c.analytics);
+        window.swConsentState = { analytics: analytics };
+        try {
+            document.dispatchEvent(new CustomEvent('sw-consent', { detail: { action: action, analytics: analytics } }));
+        } catch (e) { /* very old browser: no analytics */ }
     }
 
     function buildBanner() {
@@ -90,8 +102,8 @@
             '</div>';
         el.addEventListener('click', function (e) {
             var choice = e.target.getAttribute && e.target.getAttribute('data-consent-choice');
-            if (choice === 'accept') choose(write(true, true));
-            if (choice === 'reject') choose(write(false, false));
+            if (choice === 'accept') choose(write(true, true), 'accepted');
+            if (choice === 'reject') choose(write(false, false), 'rejected');
         });
         document.body.insertBefore(el, document.body.firstChild);
         return el;
@@ -100,6 +112,7 @@
     function openBanner(focus) {
         banner.hidden = false;
         if (focus) banner.querySelector('button').focus();
+        emit(focus ? 'settings' : 'shown', read());
     }
 
     banner = buildBanner();
@@ -114,8 +127,10 @@
     var saved = read();
     if (saved) {
         activate(saved);
+        emit('ready', saved);
     } else {
         activate({ forms: false, analytics: false });
+        emit('ready', null);
         openBanner(false);
     }
 })();

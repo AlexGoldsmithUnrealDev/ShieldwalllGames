@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://assets.mailerlite.com https://groot.mailerlite.com https://static.mailerlite.com https://assets.mlcdn.com https://www.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://assets.mailerlite.com https://assets.mlcdn.com https://fonts.mailerlite.com; font-src 'self' https://fonts.mailerlite.com https://assets.mlcdn.com; img-src 'self' data: https://storage.mlcdn.com https://assets.mlcdn.com https://assets.mailerlite.com; media-src 'self'; connect-src 'self' https://assets.mailerlite.com https://groot.mailerlite.com https://connect.mailerlite.com; frame-src https://www.google.com https://assets.mailerlite.com; form-action 'self' https://assets.mailerlite.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://assets.mailerlite.com https://groot.mailerlite.com https://static.mailerlite.com https://assets.mlcdn.com https://www.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://assets.mailerlite.com https://assets.mlcdn.com https://fonts.mailerlite.com; font-src 'self' https://fonts.mailerlite.com https://assets.mlcdn.com; img-src 'self' data: https://storage.mlcdn.com https://assets.mlcdn.com https://assets.mailerlite.com; media-src 'self'; connect-src 'self' https://assets.mailerlite.com https://groot.mailerlite.com https://connect.mailerlite.com https://analytics.brothervitus.co.uk https://test-analytics.brothervitus.co.uk; frame-src https://www.google.com https://assets.mailerlite.com; form-action 'self' https://assets.mailerlite.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#1a1714" />
@@ -63,7 +63,7 @@
   </nav>
 
   <!-- Hero, full bleed with FireFalls.png background -->
-  <header class="ab-hero">
+  <header class="ab-hero" data-track-section="hero">
     <div class="ab-hero-bg" style="background-image:url('../assets/images/FireFalls.png')"></div>
     <div class="ab-hero-fade"></div>
     <div class="ab-wrap ab-hero-inner">
@@ -95,7 +95,7 @@
     <!-- ============================================================
          THE SAGA / ABOUT THE GAME
          ============================================================ -->
-    <section class="ab-saga" id="saga">
+    <section class="ab-saga" id="saga" data-track-section="saga">
       <div class="ab-wrap ab-saga-grid">
         <div class="ab-saga-portrait">
           <img src="../assets/images/Raider.png" alt="Viking raider, Ashborn CCG character card artwork" />
@@ -134,7 +134,7 @@
     <!-- ============================================================
          WARBANDS / THE WORLD
          ============================================================ -->
-    <section class="ab-bands" id="warbands">
+    <section class="ab-bands" id="warbands" data-track-section="warbands">
       <div class="ab-wrap">
         <div class="ab-bands-head">
           <div>
@@ -218,7 +218,7 @@
     <!-- ============================================================
          IN DEVELOPMENT
          ============================================================ -->
-    <section class="ab-saga ab-saga--centered">
+    <section class="ab-saga ab-saga--centered" data-track-section="in-development">
       <div class="ab-wrap ab-wrap--narrow">
         <div class="ab-saga-eye">Development</div>
         <h2 class="ab-saga-h2 ab-saga-h2--dev">In development.</h2>
@@ -237,7 +237,7 @@
     <!-- ============================================================
          EMAIL SIGNUP CTA
          ============================================================ -->
-    <section class="ab-signup" id="notify">
+    <section class="ab-signup" id="notify" data-track-section="notify">
       <div class="ab-wrap">
         <div class="ab-signup-frame">
           <h3>Follow the saga.</h3>
@@ -246,7 +246,7 @@
             No spam. No ravens lost to the sea.
           </p>
           <!-- Ashborn email signup — MailerLite -->
-          <div data-consent-placeholder="forms"><div class="ml-embedded" data-form="rvVjbn"></div></div>
+          <div data-consent-placeholder="forms" data-track-form="ashborn-news"><div class="ml-embedded" data-form="rvVjbn"></div></div>
           <noscript><p class="form-fallback">JavaScript is required to load the signup form. You can instead email <a href="mailto:info@shieldwallgames.co.uk">info@shieldwallgames.co.uk</a>.</p></noscript>
           <p class="form-help">If the form is blocked by a browser extension, email <a href="mailto:info@shieldwallgames.co.uk">info@shieldwallgames.co.uk</a>.</p>
           <p class="ab-signup-note">
@@ -290,6 +290,7 @@
 
 <script src="../scripts/main.js" defer></script>
 
+<script src="../scripts/track.js" defer></script>
 <script src="../scripts/consent.js" defer></script>
 </body>
 </html>

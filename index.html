@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://assets.mailerlite.com https://groot.mailerlite.com https://static.mailerlite.com https://assets.mlcdn.com https://www.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://assets.mailerlite.com https://assets.mlcdn.com https://fonts.mailerlite.com; font-src 'self' https://fonts.mailerlite.com https://assets.mlcdn.com; img-src 'self' data: https://storage.mlcdn.com https://assets.mlcdn.com https://assets.mailerlite.com; media-src 'self'; connect-src 'self' https://assets.mailerlite.com https://groot.mailerlite.com https://connect.mailerlite.com; frame-src https://www.google.com https://assets.mailerlite.com; form-action 'self' https://assets.mailerlite.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://assets.mailerlite.com https://groot.mailerlite.com https://static.mailerlite.com https://assets.mlcdn.com https://www.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://assets.mailerlite.com https://assets.mlcdn.com https://fonts.mailerlite.com; font-src 'self' https://fonts.mailerlite.com https://assets.mlcdn.com; img-src 'self' data: https://storage.mlcdn.com https://assets.mlcdn.com https://assets.mailerlite.com; media-src 'self'; connect-src 'self' https://assets.mailerlite.com https://groot.mailerlite.com https://connect.mailerlite.com https://analytics.brothervitus.co.uk https://test-analytics.brothervitus.co.uk; frame-src https://www.google.com https://assets.mailerlite.com; form-action 'self' https://assets.mailerlite.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0c0f13" />
@@ -108,7 +108,7 @@
       </div>
     </header>
 
-    <section class="hero" id="hero" aria-labelledby="hero-title">
+    <section class="hero" id="hero" aria-labelledby="hero-title" data-track-section="hero">
       <div class="hero-art" aria-hidden="true">
         <picture>
           <source type="image/avif" srcset="assets/images/landscapes/hero-640.avif 640w, assets/images/landscapes/hero-1024.avif 1024w, assets/images/landscapes/hero-1600.avif 1600w" sizes="100vw" />
@@ -147,7 +147,7 @@
 
     <main id="main">
 
-      <section class="section" id="studio" aria-labelledby="studio-title">
+      <section class="section" id="studio" aria-labelledby="studio-title" data-track-section="studio">
         <div class="section-bg light" aria-hidden="true">
           <picture>
             <source type="image/avif" srcset="assets/images/landscapes/studio-640.avif 640w, assets/images/landscapes/studio-1024.avif 1024w, assets/images/landscapes/studio-1600.avif 1600w" sizes="100vw" />
@@ -186,7 +186,7 @@
         </div>
       </section>
 
-      <section class="section" id="vitus" aria-labelledby="vitus-title">
+      <section class="section" id="vitus" aria-labelledby="vitus-title" data-track-section="vitus">
         <div class="section-bg dark" aria-hidden="true">
           <picture>
             <source type="image/avif" srcset="assets/images/landscapes/vitus-640.avif 640w, assets/images/landscapes/vitus-1024.avif 1024w, assets/images/landscapes/vitus-1600.avif 1600w" sizes="100vw" />
@@ -227,7 +227,7 @@
         </div>
       </section>
 
-      <section class="section" id="roadmap" aria-labelledby="roadmap-title">
+      <section class="section" id="roadmap" aria-labelledby="roadmap-title" data-track-section="roadmap">
         <div class="section-bg light" aria-hidden="true">
           <picture>
             <source type="image/avif" srcset="assets/images/landscapes/roadmap-640.avif 640w, assets/images/landscapes/roadmap-1024.avif 1024w, assets/images/landscapes/roadmap-1600.avif 1600w" sizes="100vw" />
@@ -272,7 +272,7 @@
         </div>
       </section>
 
-      <section class="section" id="future" aria-labelledby="future-title">
+      <section class="section" id="future" aria-labelledby="future-title" data-track-section="future">
         <div class="section-bg dark" aria-hidden="true">
           <picture>
             <source type="image/avif" srcset="assets/images/landscapes/future-640.avif 640w, assets/images/landscapes/future-1024.avif 1024w, assets/images/landscapes/future-1600.avif 1600w" sizes="100vw" />
@@ -312,7 +312,7 @@
         </div>
       </section>
 
-      <section class="section" id="newsletter" aria-labelledby="newsletter-title">
+      <section class="section" id="newsletter" aria-labelledby="newsletter-title" data-track-section="newsletter">
         <div class="section-bg light" aria-hidden="true">
           <picture>
             <source type="image/avif" srcset="assets/images/landscapes/newsletter-640.avif 640w, assets/images/landscapes/newsletter-1024.avif 1024w, assets/images/landscapes/newsletter-1600.avif 1600w" sizes="100vw" />
@@ -342,11 +342,11 @@
 
               <div class="list-panel" id="list-vitus">
                 <p>Beta news, what changes along the way and the road to Vitus 1.0.</p>
-                <div data-consent-placeholder="forms"><div class="ml-embedded" data-form="x3uRLn"></div></div>
+                <div data-consent-placeholder="forms" data-track-form="vitus-news"><div class="ml-embedded" data-form="x3uRLn"></div></div>
               </div>
               <div class="list-panel" id="list-ashborn" hidden>
                 <p>First looks at Ashborn CCG, launch news and early word on Saga&rsquo;s Tavern.</p>
-                <div data-consent-placeholder="forms"><div class="ml-embedded" data-form="rvVjbn"></div></div>
+                <div data-consent-placeholder="forms" data-track-form="ashborn-news"><div class="ml-embedded" data-form="rvVjbn"></div></div>
               </div>
 
               <noscript><small>JavaScript is needed to load the sign-up forms. You can email <a class="prose-link" href="mailto:info@shieldwallgames.co.uk">info@shieldwallgames.co.uk</a> instead.</small></noscript>
@@ -408,6 +408,7 @@
   </div>
 
   <script src="scripts/main.js" defer></script>
+  <script src="scripts/track.js" defer></script>
   <script src="scripts/consent.js" defer></script>
 </body>
 </html>
