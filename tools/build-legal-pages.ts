@@ -12,6 +12,8 @@ const OFFICE = '17 Chichester Road, Sandgate, Folkestone, Kent, CT20 3BN, United
 // ICO data protection register reference (public). Never publish the ICO security number.
 const ICO_REGISTRATION = 'ZC303122';
 const UPDATED_4_DEC = '4 December 2026';
+// Privacy (how you heard about Vitus, MIM-447) and Terms (founder programme, MIM-424) changed again.
+const UPDATED_12_DEC = '12 December 2026';
 const SUPPORT_DATE = UPDATED_4_DEC;
 
 // Plain plan names in public copy (owner, 4 Dec 2026). Applied after each page's own fixes,
@@ -33,6 +35,8 @@ const COMMON: Fix[] = [
   ['not your whole lorebible', 'not your whole world'],
   ['answers from your own lorebible', 'answers from your own world'],
   [/Shield Wall Games/g, 'Shieldwall Games'],
+  // Release names are lowercase in public copy: closed beta, public beta (owner, 4 Dec 2026).
+  [/\b(public|closed) Beta\b/g, '$1 beta'],
   [/\*\*shieldwallgames\.co\.uk\/subprocessors\.html\*\*/g, '[our Subprocessors page](https://shieldwallgames.co.uk/subprocessors.html)'],
   [/\*\*shieldwallgames\.co\.uk\/refunds\.html\*\*/g, '[our Refund Policy](https://shieldwallgames.co.uk/refunds.html)'],
   [/^Vitus was previously called [^\n]*\n\n?/m, ''],
@@ -48,7 +52,7 @@ const PAGES: Array<{ src: string; out: string; title: string; desc: string; fixe
       ['is the data controller. ICO registration number', 'is the data controller, and Alex Goldsmith is the person responsible for data protection. ICO registration number'],
       // Rebuilt from the current drafts: OpenAI removed (20 Nov 2026); plain plan names and new
       // Writers' Room retention rows (4 Dec 2026).
-      [`**Last updated:** ${DATE}`, '**Last updated:** ' + UPDATED_4_DEC],
+      [`**Last updated:** ${DATE}`, '**Last updated:** ' + UPDATED_12_DEC],
       ['Our website is hosted by GitHub Pages.', 'Our websites, shieldwallgames.co.uk and brothervitus.co.uk, are hosted by GitHub Pages.'],
       ['| GitHub | Our website (GitHub Pages) |', '| GitHub | Our websites (GitHub Pages) |'],
       // Desktop and phone sync: the drafts cover it themselves now (section 2.12), so no fix is needed here.
@@ -64,13 +68,12 @@ const PAGES: Array<{ src: string; out: string; title: string; desc: string; fixe
     src: 'docs/legal/terms-of-service.md', out: 'terms.html', title: 'Terms of Service',
     desc: 'The terms for the Vitus app, your Vitus account, Vitus\'s online services and purchases from Shieldwall Games.',
     fixes: [
-      [`**Last updated:** ${DATE}`, '**Last updated:** ' + UPDATED_4_DEC], // plain plan names
+      [`**Last updated:** ${DATE}`, '**Last updated:** ' + UPDATED_12_DEC],
       ['While you are offline, the paid features your plan includes keep working for as long as you stay offline. When you reconnect, Vitus checks your plan again, and any change to it, such as a cancelled subscription, then takes effect.',
         'While you are offline, the paid features your plan includes keep working for up to 7 days from the last time Vitus checked your plan. Connect once within those 7 days to keep them working. When you reconnect, Vitus checks your plan again, and any change to it, such as a cancelled subscription, then takes effect.'],
       ['unlimited local worlds and entries, standard tools, import, export, and a monthly Vitus AI allowance.',
         'unlimited local worlds and entries, the full local toolset, import and export. Every account gets 200 Vitus AI welcome credits once; paid plans add a monthly allowance, and credit bundles can be bought on any plan.'],
-      ['a Founder badge, 35% extra CORE monthly AI credits, and 10% off Shieldwall content packs and collections.',
-        'a Founder badge, 25% extra credits on every Vitus AI credit bundle, 5% extra monthly credits on any paid plan, and 10% off Shieldwall content packs and collections. The perks are applied automatically.'],
+      // The founder programme: the draft matches the commercial model itself now (MIM-424), so no fix.
     ],
   },
   {
