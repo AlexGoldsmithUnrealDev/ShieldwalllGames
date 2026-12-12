@@ -61,7 +61,8 @@
         return p.slice(0, 200).replace(/%[0-9A-Fa-f]?$/, '') || '/';
     }
 
-    function slug(s, n) { return cut(s, 200).toLowerCase().replace(/[^a-z0-9_:-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, n); }
+    // Lowercase key for ui controls and form names: must start with a letter or digit.
+    function slug(s, n) { return cut(s, 200).toLowerCase().replace(/[^a-z0-9_:-]+/g, '-').replace(/^[^a-z0-9]+|-+$/g, '').slice(0, n); }
 
     // The page's ref label and campaign tags travel on every event of this page.
     var tags = {};
