@@ -168,11 +168,12 @@ as of 15 November 2026).
 ## Website analytics (`scripts/track.js`)
 
 Built 12 December 2026 to the app repo's `docs/specs/website-analytics.md`; the event shape MUST MATCH
-`workers/analytics/webEventSchema.mts` there. **Not switched on in public yet:** `var LIVE = false` at the
-top of `track.js`, so the public sites send nothing. Only the local previews (127.0.0.1:8765 Shieldwall,
-:8766 Vitus) send, to `https://test-analytics.brothervitus.co.uk/e`. Switch-on (spec "Order of work",
-step 5, only on Alex's word): approved legal wording into the app drafts, legal pages rebuilt, consent
-`VERSION` bumped by one on both sites, then `LIVE = true` on both sites.
+`workers/analytics/webEventSchema.mts` there. **Switched on 19 December 2026** (Alex): `var LIVE = true` at
+the top of `track.js`, so both public sites send to `https://analytics.brothervitus.co.uk/e`, and the
+local previews (127.0.0.1:8765 Shieldwall, :8766 Vitus) send to `https://test-analytics.brothervitus.co.uk/e`.
+The same day the legal pages (Privacy section 2.9, Cookie Notice, Subprocessors) began describing it and
+consent `VERSION` went to 3 on both sites, so every visitor was asked again. Any change to what is
+recorded needs the spec, the legal wording and Alex's approval first.
 
 - The same `track.js` and test script are in both repositories (`scripts/track.js`; tests
   `build/test-track.mjs` in VitusSite, `tools/test-track.mjs` here). Keep the copies identical.

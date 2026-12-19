@@ -14,6 +14,8 @@ const ICO_REGISTRATION = 'ZC303122';
 const UPDATED_4_DEC = '4 December 2026';
 // Privacy (how you heard about Vitus, MIM-447) and Terms (founder programme, MIM-424) changed again.
 const UPDATED_12_DEC = '12 December 2026';
+// Website analytics switched on: Privacy (2.9, 2.10, sections 3 and 5, Cookie Notice) and Subprocessors.
+const UPDATED_19_DEC = '19 December 2026';
 const SUPPORT_DATE = UPDATED_4_DEC;
 
 // Plain plan names in public copy (owner, 4 Dec 2026). Applied after each page's own fixes,
@@ -52,15 +54,15 @@ const PAGES: Array<{ src: string; out: string; title: string; desc: string; fixe
       ['is the data controller. ICO registration number', 'is the data controller, and Alex Goldsmith is the person responsible for data protection. ICO registration number'],
       // Rebuilt from the current drafts: OpenAI removed (20 Nov 2026); plain plan names and new
       // Writers' Room retention rows (4 Dec 2026).
-      [`**Last updated:** ${DATE}`, '**Last updated:** ' + UPDATED_12_DEC],
-      ['Our website is hosted by GitHub Pages.', 'Our websites, shieldwallgames.co.uk and brothervitus.co.uk, are hosted by GitHub Pages.'],
+      [`**Last updated:** ${DATE}`, '**Last updated:** ' + UPDATED_19_DEC],
+      // Section 2.9 names both websites itself now (website analytics wording, 19 Dec 2026).
       ['| GitHub | Our website (GitHub Pages) |', '| GitHub | Our websites (GitHub Pages) |'],
       // Desktop and phone sync: the drafts cover it themselves now (section 2.12), so no fix is needed here.
       ['Global network; [[CONFIRM]]', 'Global network'],
       ['European Union (Germany) [[CONFIRM region chosen]]', 'European Union (Germany)'],
       ['| Google Workspace | Our support inbox | [[CONFIRM]] |', '| Google Workspace | Our support inbox | United States and other countries |'],
       ['[[CONFIRM: suggest 2 years after the last message]]', '2 years after the last message.'],
-      ['See our cookie notice.', 'See the [Cookie Notice](https://shieldwallgames.co.uk/privacy.html#cookies) below.'],
+      ['See our [Cookie Notice](#cookies).', 'See the [Cookie Notice](https://shieldwallgames.co.uk/privacy.html#cookies) below.'],
     ],
     append: 'docs/legal/cookie-notice.md',
   },
@@ -80,7 +82,7 @@ const PAGES: Array<{ src: string; out: string; title: string; desc: string; fixe
     src: 'docs/legal/subprocessors.md', out: 'subprocessors.html', title: 'Subprocessors',
     desc: 'The providers Shieldwall Games uses to run Vitus, what each handles and where.',
     fixes: [
-      [`**Last updated:** ${DATE}`, '**Last updated:** 20 November 2026'],
+      [`**Last updated:** ${DATE}`, '**Last updated:** ' + UPDATED_19_DEC],
       ['European Union (Germany) [[CONFIRM region]]', 'European Union (Germany)'],
       ['| Our website | IP address in server logs | When you visit shieldwallgames.co.uk |', '| Our websites | IP address in server logs | When you visit shieldwallgames.co.uk or brothervitus.co.uk |'],
       ['| When you email us | [[CONFIRM]] |', '| When you email us | United States and other countries |'],
@@ -105,9 +107,7 @@ const PAGES: Array<{ src: string; out: string; title: string; desc: string; fixe
 ];
 
 const COOKIE_FIXES: Fix[] = [
-  ['Our website, shieldwallgames.co.uk, is hosted on GitHub Pages.', 'Our websites, shieldwallgames.co.uk and brothervitus.co.uk (the Vitus site), are hosted on GitHub Pages.'],
   [/^# Cookie Notice\n\n\*\*Last updated:\*\*[^\n]*\n/m, '## Cookie Notice {#cookies}\n'],
-  [' [[CONFIRM: list MailerLite\'s cookies after the check in README "Before publishing", step 4.]]', ' See MailerLite\'s own cookie policy for the details.'],
   [/^## (The website|The Vitus app|The service emails we send)$/gm, '### $1'],
 ];
 

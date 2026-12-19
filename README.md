@@ -144,8 +144,8 @@ own wording and header images are set in the MailerLite dashboard.
 `scripts/consent.js` runs the banner (Reject all / Accept all) on every page.
 Optional scripts are held as `<script type="text/plain" data-consent="…">` and
 forms sit in `data-consent-placeholder="forms"`. `scripts/track.js` is the studio's own
-website analytics (spec in the Vitus app repo, `docs/specs/website-analytics.md`). It is
-not switched on in public yet (`LIVE = false`); test it with `node tools/test-track.mjs`.
+website analytics (spec in the Vitus app repo, `docs/specs/website-analytics.md`), on
+since 19 December 2026; test it with `node tools/test-track.mjs`.
 
 ## Deployment
 

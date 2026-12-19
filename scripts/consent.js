@@ -14,7 +14,7 @@
     'use strict';
 
     var KEY = 'sw-consent';
-    var VERSION = 2;
+    var VERSION = 3;
     var MAX_AGE_MS = 365 * 24 * 60 * 60 * 1000;
     var banner = null;
 

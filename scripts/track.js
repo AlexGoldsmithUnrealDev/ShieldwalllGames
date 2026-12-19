@@ -20,9 +20,9 @@
 (function () {
     'use strict';
 
-    // Off on the public sites until the legal pages describe it (spec "Order of
-    // work", step 5). The local previews always send to the test collector.
-    var LIVE = false;
+    // On for the public sites since 19 December 2026, when the legal pages began
+    // describing it. The local previews always send to the test collector.
+    var LIVE = true;
 
     var SITES = {
         'brothervitus.co.uk': 'brothervitus', 'www.brothervitus.co.uk': 'brothervitus',
