@@ -81,7 +81,7 @@ Never describe live engine integration, round-tripping, MCP or BYOK as available
 │   └── shieldwall.css          # Legal text styles (sw-legal)
 ├── scripts/
 │   ├── main.js
-│   ├── track.js                # Website analytics (off in public until switch-on)
+│   ├── track.js                # Website analytics (on since 19 December 2026)
 │   └── consent.js
 ├── assets/
 │   ├── images/                 # Web images only (no PNG masters)
