@@ -16,6 +16,8 @@ const UPDATED_4_DEC = '4 December 2026';
 const UPDATED_12_DEC = '12 December 2026';
 // Website analytics switched on: Privacy (2.9, 2.10, sections 3 and 5, Cookie Notice) and Subprocessors.
 const UPDATED_19_DEC = '19 December 2026';
+// Session Scribe (2.11, 2.14), Discord (2.15) and their subprocessors (Lane 39).
+const UPDATED_20_DEC = '20 December 2026';
 const SUPPORT_DATE = UPDATED_4_DEC;
 
 // Plain plan names in public copy (owner, 4 Dec 2026). Applied after each page's own fixes,
@@ -54,7 +56,7 @@ const PAGES: Array<{ src: string; out: string; title: string; desc: string; fixe
       ['is the data controller. ICO registration number', 'is the data controller, and Alex Goldsmith is the person responsible for data protection. ICO registration number'],
       // Rebuilt from the current drafts: OpenAI removed (20 Nov 2026); plain plan names and new
       // Writers' Room retention rows (4 Dec 2026).
-      [`**Last updated:** ${DATE}`, '**Last updated:** ' + UPDATED_19_DEC],
+      [`**Last updated:** ${DATE}`, '**Last updated:** ' + UPDATED_20_DEC],
       // Section 2.9 names both websites itself now (website analytics wording, 19 Dec 2026).
       ['| GitHub | Our website (GitHub Pages) |', '| GitHub | Our websites (GitHub Pages) |'],
       // Desktop and phone sync: the drafts cover it themselves now (section 2.12), so no fix is needed here.
@@ -82,7 +84,7 @@ const PAGES: Array<{ src: string; out: string; title: string; desc: string; fixe
     src: 'docs/legal/subprocessors.md', out: 'subprocessors.html', title: 'Subprocessors',
     desc: 'The providers Shieldwall Games uses to run Vitus, what each handles and where.',
     fixes: [
-      [`**Last updated:** ${DATE}`, '**Last updated:** ' + UPDATED_19_DEC],
+      [`**Last updated:** ${DATE}`, '**Last updated:** ' + UPDATED_20_DEC],
       ['European Union (Germany) [[CONFIRM region]]', 'European Union (Germany)'],
       ['| Our website | IP address in server logs | When you visit shieldwallgames.co.uk |', '| Our websites | IP address in server logs | When you visit shieldwallgames.co.uk or brothervitus.co.uk |'],
       ['| When you email us | [[CONFIRM]] |', '| When you email us | United States and other countries |'],
